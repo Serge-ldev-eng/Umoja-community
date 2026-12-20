@@ -1,23 +1,9 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { CommunitiesController } from './communities.controller';
 import { CommunitiesService } from './communities.service';
-import { CreateCommunityDto } from './create-community.dto';
 
-@Controller('communities')
-export class CommunitiesController {
-  constructor(private readonly service: CommunitiesService) {}
-
-  @Get()
-  findAll(@Query('search') search?: string) {
-    return this.service.findAll(search);
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.service.findOne(id);
-  }
-
-  @Post()
-  create(@Body() dto: CreateCommunityDto) {
-    return this.service.create(dto);
-  }
-}
+@Module({
+  controllers: [CommunitiesController],
+  providers: [CommunitiesService],
+})
+export class CommunitiesModule {}
