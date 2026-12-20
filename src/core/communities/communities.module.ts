@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { CommunitiesService } from './communities.service';
-import { CreateCommunityDto } from './dto/create-community.dto';
+import { CreateCommunityDto } from './create-community.dto';
 
 @Controller('communities')
 export class CommunitiesController {
