@@ -1,3 +1,4 @@
+
 import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateCommunityDto {
@@ -8,4 +9,8 @@ export class CreateCommunityDto {
   @IsString()
   @IsOptional()
   description?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  type: string;
 }
